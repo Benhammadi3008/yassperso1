@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Forever Valentine 💍</title>
+
+<style>
+@import url("https://fonts.googleapis.com/css2?family=Lora&display=swap");
+
+body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    background: radial-gradient(circle at top, #1a001a, #000);
+    color: #fff;
+    text-align: center;
+    font-family: "Lora", serif;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+h1 {
+    font-size: 3rem;
+    margin-bottom: 40px;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px #ff4da6; }
+    to { text-shadow: 0 0 25px #ff99cc; }
+}
+
+button {
+    font-family: "Lora", serif;
+    border: none;
+    border-radius: 15px;
+    padding: 15px 30px;
+    font-size: 18px;
+    margin: 10px;
+    transition: 0.3s ease;
+}
+
+#yesbtn {
+    background: #ff4da6;
+    color: white;
+}
+
+#yesbtn:hover {
+    background: #ff1a8c;
+    transform: scale(1.1);
+    cursor: pointer;
+}
+
+#nobtn {
+    background: #444;
+    color: white;
+    position: relative;
+}
+
+#nobtn:hover {
+    cursor: pointer;
+}
+
+.ics {
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+    100% { transform: scale(1); }
+}
+
+/* Floating hearts */
+.heart {
+    position: absolute;
+    color: #ff4da6;
+    font-size: 20px;
+    animation: float 6s linear infinite;
+    opacity: 0.7;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(100vh);
+        opacity: 0;
+    }
+    50% { opacity: 1; }
+    100% {
+        transform: translateY(-10vh);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<h1>Will you marry me? 💍❤️</h1>
+
+<div>
+    <button id="yesbtn" onclick="sayYes()">Yes 💖</button>
+    <button id="nobtn" onmousemove="moveNo()">No 💔</button>
+</div>
+
+<script>
+
+let count = 0;
+
+function sayYes() {
+    document.body.innerHTML = `
+        <h1>Ya3ni Dans tout les cas tu as choisis la bonne reponse 💍❤️</h1>
+        <p style="font-size: 24px;">Forever starts with you... 💞</p>
+    `;
+}
+
+function moveNo() {
+
+    const nobtn = document.getElementById("nobtn");
+
+    const width = window.innerWidth;
+    const height = window.innerHeight;
+
+    const btnWidth = nobtn.offsetWidth;
+    const btnHeight = nobtn.offsetHeight;
+
+    let randomX = Math.random() * (width - btnWidth);
+    let randomY = Math.random() * (height - btnHeight);
+
+    nobtn.style.position = "absolute";
+    nobtn.style.left = randomX + "px";
+    nobtn.style.top = randomY + "px";
+
+    count++;
+
+    if (count >= 8) {
+        document.getElementById("yesbtn").classList.add("ics");
+        nobtn.style.opacity = "0";
+        setTimeout(() => {
+            nobtn.style.display = "none";
+        }, 500);
+    }
+}
+
+/* Create floating hearts */
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 6000);
+}
+
+setInterval(createHeart, 400);
+
+</script>
+
+</body>
+</html>
